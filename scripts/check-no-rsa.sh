@@ -6,7 +6,7 @@
 # feature must never be enabled, and the `rsa` crate must never enter the
 # active dependency tree: rsa is pulled in only by sqlx-mysql, which pins
 # rsa ^0.9 (no patch on the 0.9 line; rsa >= 0.10 needs the sqlx 0.9 major
-# upgrade, Rust >= 1.94).
+# upgrade and a higher Rust MSRV).
 #
 # The guard is fail-closed:
 #   * any cargo execution error (including an out-of-sync Cargo.lock under
@@ -46,7 +46,7 @@ easyroute uses postgres/sqlite only:
   * do not enable the sqlx "mysql" feature (it activates sqlx-mysql -> rsa ^0.9);
   * do not add `rsa`, or any crate that depends on it, to the dependency tree.
 The rsa 0.9.x line has no patched release; rsa >= 0.10 requires the sqlx 0.9
-major upgrade (Rust >= 1.94). See PR #115 for context.
+major upgrade and a higher Rust MSRV. See PR #115 for context.
 EOF
   exit 1
 fi
