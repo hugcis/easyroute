@@ -42,6 +42,9 @@ jobs:
       - name: Build check
         run: cargo check --all-targets --all-features
 
+      - name: "Guard: keep rsa/sqlx-mysql out of the dependency tree (alert #21)"
+        run: bash scripts/check-no-rsa.sh
+
   test-sqlite:
     name: SQLite Tests
     runs-on: ubuntu-latest

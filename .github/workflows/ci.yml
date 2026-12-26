@@ -147,6 +147,9 @@ jobs:
       - name: Cargo check
         run: cargo check --all-targets --all-features
 
+      - name: "Guard: keep rsa/sqlx-mysql out of the dependency tree (alert #21)"
+        run: bash scripts/check-no-rsa.sh
+
   security:
     name: Security Audit
     runs-on: ubuntu-latest
